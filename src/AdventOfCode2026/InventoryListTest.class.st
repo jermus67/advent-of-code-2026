@@ -33,3 +33,31 @@ InventoryListTest >> testInventoryListCountExample [
 	
 	self assert: count equals: 186276.
 ]
+
+{ #category : 'tests' }
+InventoryListTest >> testInventoryListCountLeastData [
+
+	| list count |
+	
+	list := InventoryList
+		readFromStream:
+			'/home/jeroen/Projects/jermus67/advent-of-code-2026/input/input-day1-1.txt' asFileReference readStream.
+
+	count := list getLeastThree inject: 1 into: [ :sum :each | sum * each id ].
+	
+	self assert: count equals: 36672000.
+]
+
+{ #category : 'tests' }
+InventoryListTest >> testInventoryListCountLeastExample [
+
+	| list count |
+	
+	list := InventoryList
+		readFromStream:
+			'/home/jeroen/Projects/jermus67/advent-of-code-2026/input/example-day1-1.txt' asFileReference readStream.
+
+	count := list getLeastThree inject: 1 into: [ :sum :each | sum * each id ].
+	
+	self assert: count equals: 193050.
+]

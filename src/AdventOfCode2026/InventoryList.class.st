@@ -18,6 +18,12 @@ InventoryList class >> readFromStream: stream [
 ]
 
 { #category : 'accessing' }
+InventoryList >> getLeastThree [
+
+	^ (list asSortedCollection: [ :a :b | a count < b count ]) first: 3
+]
+
+{ #category : 'accessing' }
 InventoryList >> getTopThree [
 
 	^ (list asSortedCollection: [ :a :b | a count > b count ]) first: 3
