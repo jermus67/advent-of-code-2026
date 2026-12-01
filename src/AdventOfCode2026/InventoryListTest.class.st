@@ -13,7 +13,7 @@ InventoryListTest >> testInventoryListCountData [
 	
 	list := InventoryList
 		readFromStream:
-			'/home/jeroen/Projects/jermus67/advent-of-code-2026/input/input-day1-1.txt' asFileReference readStream.
+			'pharo-local/iceberg/jermus67/advent-of-code-2026/input/day/1/input.txt' asFileReference readStream.
 
 	count := list getTopThree inject: 1 into: [ :result :each | result * each id ].
 
@@ -27,7 +27,7 @@ InventoryListTest >> testInventoryListCountExample [
 	
 	list := InventoryList
 		readFromStream:
-			'/home/jeroen/Projects/jermus67/advent-of-code-2026/input/example-day1-1.txt' asFileReference readStream.
+			'pharo-local/iceberg/jermus67/advent-of-code-2026/input/day/1/example.txt' asFileReference readStream.
 
 	count := list getTopThree inject: 1 into: [ :sum :each | sum * each id ].
 	
@@ -41,7 +41,7 @@ InventoryListTest >> testInventoryListCountLeastData [
 	
 	list := InventoryList
 		readFromStream:
-			'/home/jeroen/Projects/jermus67/advent-of-code-2026/input/input-day1-1.txt' asFileReference readStream.
+			'pharo-local/iceberg/jermus67/advent-of-code-2026/input/day/1/input.txt' asFileReference readStream.
 
 	count := list getLeastThree inject: 1 into: [ :sum :each | sum * each id ].
 	
@@ -55,7 +55,7 @@ InventoryListTest >> testInventoryListCountLeastExample [
 	
 	list := InventoryList
 		readFromStream:
-			'/home/jeroen/Projects/jermus67/advent-of-code-2026/input/example-day1-1.txt' asFileReference readStream.
+			'pharo-local/iceberg/jermus67/advent-of-code-2026/input/day/1/example.txt' asFileReference readStream.
 
 	count := list getLeastThree inject: 1 into: [ :sum :each | sum * each id ].
 	
