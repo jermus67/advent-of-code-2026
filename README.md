@@ -8,3 +8,7 @@ Day 1, Part 2 : InventoryListTest >> testInventoryListCountLeastData
 Day 2, Part 1 : RobotTest >> testInitialWaypoints
 
 Day 2, Part 2: RobotTest >> testReorderdProgramForMaximalDistance
+
+Day 3, Part 1: ForesTest >> testCountSquares
+
+Day 3, Part 2: ForestTest >> testCountRotatedSquares
