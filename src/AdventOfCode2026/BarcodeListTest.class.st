@@ -1,23 +1,3 @@
-"
-fore each barcode:
-
-	find the colors to use:
-		find the colors in the barcode; pick one if none
-		
-	patternIndex := 0
-	while no match (an patternIndex doesn't exceed barcode...):
-		while no match and for each availabele potential pattern
-			""extend the pattern""
-			if current patternIndex in barcode is a color
-				pick color and add to existing pattern at patternIndex
-			else
-				for each color to use
-					create a new pattern with the color on patternIndex
-				discard the old pattern
-			""chec for matches""
-			check if current patterns has a match
-		increase patternIndex
-"
 Class {
 	#name : 'BarcodeListTest',
 	#superclass : 'TestCase',

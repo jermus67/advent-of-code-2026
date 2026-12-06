@@ -1,13 +1,3 @@
-"
-Use the barcode to get the initial pattern.
-
-c + c => match
-c + ? => match
-? + ? => match
-? + c => put c in pattern ... and call it a match!
-
-if no match: redo with one larger set of instructions.
-"
 Class {
 	#name : 'BarcodeList',
 	#superclass : 'AdventOfCodeBase',
