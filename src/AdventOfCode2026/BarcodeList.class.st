@@ -12,8 +12,7 @@ Class {
 	#name : 'BarcodeList',
 	#superclass : 'AdventOfCodeBase',
 	#instVars : [
-		'barcodes',
-		'colors'
+		'barcodes'
 	],
 	#category : 'AdventOfCode2026-day4',
 	#package : 'AdventOfCode2026',
