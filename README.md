@@ -12,3 +12,7 @@ Day 2, Part 2: RobotTest >> testReorderdProgramForMaximalDistance
 Day 3, Part 1: ForesTest >> testCountSquares
 
 Day 3, Part 2: ForestTest >> testCountRotatedSquares
+
+Day 4, Part 1: BarcodeListTest >> testInstructionCount
+
+Day 4, Part 2: BarcodeListTest >> testInstructionCountLong
