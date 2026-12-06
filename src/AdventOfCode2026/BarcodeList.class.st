@@ -1,3 +1,13 @@
+"
+Use the barcode to get the initial pattern.
+
+c + c => match
+c + ? => match
+? + ? => match
+? + c => put c in pattern ... and call it a match!
+
+if no match: redo with one larger set of instructions.
+"
 Class {
 	#name : 'BarcodeList',
 	#superclass : 'AdventOfCodeBase',
@@ -10,49 +20,11 @@ Class {
 	#tag : 'day4'
 }
 
-{ #category : 'accessing' }
-BarcodeList >> barcodes [
-
-	^ barcodes
-]
-
-{ #category : 'accessing' }
-BarcodeList >> colors [
-
-	^ colors
-]
-
-{ #category : 'accessing' }
-BarcodeList >> getColorInstructionsFrom: barcode [
-
-	| instructions |
-	
-	instructions := self getReadableColorsFrom: barcode.
-
-	instructions ifEmpty: [ instructions := instructions copyWith: colors first ].
-	
-	^ instructions
-]
-
-{ #category : 'accessing' }
-BarcodeList >> getReadableColorsFrom: barcode [
-	
-	^ String streamContents: [ :stream | | unique |
-		unique := Set new.
-		barcode do: [ :color |
-			(color = $?) ifFalse: [
-				(unique includes: color) ifFalse: [
-					unique add: color.
-					stream nextPut: color ] ] ] ].
-	
-]
-
 { #category : 'initialization' }
 BarcodeList >> initialize [ 
 
 	super initialize.
 	barcodes := OrderedCollection new.
-	colors := 'roygbv'.
 ]
 
 { #category : 'querying' }
@@ -76,17 +48,33 @@ BarcodeList >> instructionCountFor: barcode [
 
 ]
 
-{ #category : 'testing' }
-BarcodeList >> isPattern: pattern aMatchFor: barcode [
+{ #category : 'querying' }
+BarcodeList >> instructionCountLong [
 
-	| patternIndex barcodeIndex match |
+	| longBarcode |
 	
+	longBarcode := String streamContents: [ :stream | barcodes do: [ :barcode | stream nextPutAll: barcode ] ].
+	
+	^ self instructionCountFor: longBarcode.
+]
+
+{ #category : 'testing' }
+BarcodeList >> isPattern: aPattern aMatchFor: barcode [
+
+	| pattern patternIndex barcodeIndex match |
+	
+	pattern := aPattern copy.
 	patternIndex := 1.
 	barcodeIndex := 1.
 	match := true.
 	
 	[ match & (barcodeIndex <= barcode size)] whileTrue: [
-		match := ((barcode at: barcodeIndex) == $?) | ((barcode at: barcodeIndex) == (pattern at: patternIndex)).
+	  ((barcode at: barcodeIndex) = $?) ifFalse: [ 
+			((pattern at: patternIndex) = $?)
+				ifTrue: [ pattern at: patternIndex put: (barcode at: barcodeIndex) ]
+				ifFalse: [ 
+					match := (barcode at: barcodeIndex) = (pattern at: patternIndex) ]
+			 ].
 		barcodeIndex := barcodeIndex + 1.
 		patternIndex := patternIndex incrementWrappingAt: pattern size. 
 	].
@@ -103,36 +91,17 @@ BarcodeList >> readFromLine: aLine [
 { #category : 'querying' }
 BarcodeList >> shortestInstructionFor: barcode [
 
-	| instructionColors instructions instructionIndex match potentialMatches |
-	
-	instructionColors := self getColorInstructionsFrom: barcode.
-	potentialMatches := Set new.
-	
-	instructions := ''.
-	instructionIndex := 1.
-	
-	potentialMatches add: instructions.
+	| match pattern patternSize |
 	
 	match := false.
+	pattern := ''.
+	patternSize := 1.
 	
-	[ match & (instructionIndex > barcode size) ] whileFalse: [
-		| newPotentialMatches |
-		newPotentialMatches := Set new.
-		
-		potentialMatches do: [ :potentialMatch |
-			((barcode at: instructionIndex) = $?)
-				ifFalse: [
-					newPotentialMatches add: (potentialMatch copyWith: (barcode at: instructionIndex)) ]
-				ifTrue: [
-					instructionColors do: [ :color | newPotentialMatches add: (potentialMatch copyWith: color) ] ].
-						
-		newPotentialMatches do: [ :maybe |
-			match ifFalse: [
-				match := self isPattern: maybe aMatchFor: barcode.
-				match ifTrue: [ instructions := maybe copy ] ] ] ].
-	
-		potentialMatches := newPotentialMatches.
-		instructionIndex := instructionIndex + 1 ].
+	[ match | (patternSize > barcode size) ] whileFalse: [ 
+		pattern := barcode first: patternSize.
+		match := self isPattern: pattern aMatchFor: barcode.
+		patternSize := patternSize + 1 ].	
 
-  ^ instructions
+	^ pattern
+
 ]

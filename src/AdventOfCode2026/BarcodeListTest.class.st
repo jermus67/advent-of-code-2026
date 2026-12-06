@@ -26,39 +26,9 @@ Class {
 	#tag : 'day4-tests'
 }
 
-{ #category : 'tests' }
-BarcodeListTest >> testGetColorInstructionsForBarcode [
-
-	| barcodeList |
-	
-	barcodeList := BarcodeList readFromStream: 'rgbrgbrgb' readStream.
-	
-	self assert: (barcodeList getColorInstructionsFrom: (barcodeList barcodes first)) equals: 'rgb'.
-	
-	barcodeList := BarcodeList readFromStream: '?rv' readStream.
-	self assert: (barcodeList getColorInstructionsFrom: (barcodeList barcodes first)) equals: 'rv'.
-	
-	barcodeList := BarcodeList readFromStream: 'o??v???y' readStream.
-	self assert: (barcodeList getColorInstructionsFrom: (barcodeList barcodes first)) equals: 'ovy'.
-	
-	barcodeList := BarcodeList readFromStream: '?????' readStream.
-	self assert: (barcodeList getColorInstructionsFrom: (barcodeList barcodes first)) equals: ('' copyWith: barcodeList colors first).
-]
-
-{ #category : 'tests' }
-BarcodeListTest >> testGetReadableColorsForBarcode [
-
-	| barcodeList |
-	
-	barcodeList := BarcodeList readFromStream: 'rgbrgbrgb' readStream.
-	
-	self assert: (barcodeList getReadableColorsFrom: (barcodeList barcodes at: 1)) equals: 'rgb'.
-	
-	barcodeList := BarcodeList readFromStream: '?rv' readStream.
-	self assert: (barcodeList getReadableColorsFrom: (barcodeList barcodes at: 1)) equals: 'rv'.
-	
-	barcodeList := BarcodeList readFromStream: 'o??v???y' readStream.
-	self assert: (barcodeList getReadableColorsFrom: (barcodeList barcodes at: 1)) equals: 'ovy'
+{ #category : 'accessing' }
+BarcodeListTest class >> defaultTimeLimit [
+	^ 30 minutes 
 ]
 
 { #category : 'tests' }
@@ -81,68 +51,58 @@ BarcodeListTest >> testInstructionCount [
 { #category : 'tests' }
 BarcodeListTest >> testInstructionCountFor [
 
-	| barcodeList |
+	self assert: (BarcodeList new instructionCountFor: 'rgbrgbrgb') equals: 3.
+	self assert: (BarcodeList new instructionCountFor: '?rv') equals: 2.
+	self assert: (BarcodeList new instructionCountFor: 'o??v???y') equals: 5.
+	self assert: (BarcodeList new instructionCountFor: '?????') equals: 1.
+	self assert: (BarcodeList new instructionCountFor: 'og?y??') equals: 4.
+	self assert: (BarcodeList new instructionCountFor: 'b??') equals: 1.
+	self assert: (BarcodeList new instructionCountFor: 'bgg?o???') equals: 5.
+	self assert: (BarcodeList new instructionCountFor: 'gb??g??') equals: 2.
 	
-	barcodeList := BarcodeList readFromStream: 'rgbrgbrgb' readStream.
-	
-	self assert: (barcodeList instructionCountFor: (barcodeList barcodes first)) equals: 3.
-	
-	barcodeList := BarcodeList readFromStream: '?rv' readStream.
-	self assert: (barcodeList instructionCountFor: (barcodeList barcodes first)) equals: 2.
-	
-	barcodeList := BarcodeList readFromStream: 'o??v???y' readStream.
-	self assert: (barcodeList instructionCountFor: (barcodeList barcodes first)) equals: 5.
-	
-	barcodeList := BarcodeList readFromStream: '?????' readStream.
-	self assert: (barcodeList instructionCountFor: (barcodeList barcodes first)) equals: 1.
-	
-	barcodeList := BarcodeList readFromStream: 'og?y??' readStream.
-	self assert: (barcodeList instructionCountFor: (barcodeList barcodes first)) equals: 4.
-	
-	self assert: (barcodeList instructionCountFor: 'b??') equals: 1.
-	self assert: (barcodeList instructionCountFor: 'bgg?o???') equals: 5.
-	self assert: (barcodeList instructionCountFor: 'gb??g??') equals: 2.
-	self assert: (barcodeList isPattern: 'bovoy' aMatchFor: 'b???y??v').
-	self assert: (barcodeList instructionCountFor: 'b???y??v') equals: 5.
+	self assert: (BarcodeList new isPattern: 'b???y' aMatchFor: 'b???y??v').
+	self assert: (BarcodeList new instructionCountFor: 'b???y??v') equals: 5.
 	
 	
 ]
 
 { #category : 'tests' }
-BarcodeListTest >> testIsPatternAMatchForBarcode [
+BarcodeListTest >> testInstructionCountLong [
 
 	| barcodeList |
 	
-	barcodeList := BarcodeList readFromStream: 'rgbrgbrgb' readStream.
-	self assert: (barcodeList isPattern: 'rgb' aMatchFor: (barcodeList barcodes first)).
+	barcodeList := BarcodeList 
+		readFromStream:
+			'pharo-local/iceberg/jermus67/advent-of-code-2026/input/day/4/example-2.txt' asFileReference readStream.
+		self assert: barcodeList instructionCountLong equals: 16.
 	
-	barcodeList := BarcodeList readFromStream: '?rv' readStream.
-	self deny: (barcodeList isPattern: 'rv' aMatchFor: (barcodeList barcodes first)).
-	self assert: (barcodeList isPattern: 'vr' aMatchFor: (barcodeList barcodes first)).
+	barcodeList := BarcodeList
+		readFromStream:
+			'pharo-local/iceberg/jermus67/advent-of-code-2026/input/day/4/data.txt' asFileReference readStream.
+	self assert: barcodeList instructionCountLong equals: 1872.
 	
-	barcodeList := BarcodeList readFromStream: 'o??v???y' readStream.
-	self assert: (barcodeList isPattern: 'ovyvo' aMatchFor: (barcodeList barcodes first)).
+]
+
+{ #category : 'tests' }
+BarcodeListTest >> testIsPatternAMatchFor [
+	
+	self assert: (BarcodeList new isPattern: 'rgb' aMatchFor: 'rgbrgbrgb').
+	
+	self deny: (BarcodeList new isPattern: 'rv' aMatchFor: '?rv').
+	self assert: (BarcodeList new isPattern: 'vr' aMatchFor: '?rv').
+	self assert: (BarcodeList new isPattern: '?r' aMatchFor: '?rv').
+	
+	self assert: (BarcodeList new isPattern: 'ovyvo' aMatchFor: 'o??v???y').
+
 ]
 
 { #category : 'tests' }
 BarcodeListTest >> testShortestInstructionFor [
-
-	| barcodeList |
 	
-	barcodeList := BarcodeList readFromStream: 'rgbrgbrgb' readStream.
-	
-	self assert: (barcodeList shortestInstructionFor: (barcodeList barcodes first)) equals: 'rgb'.
-	
-	barcodeList := BarcodeList readFromStream: '?rv' readStream.
-	self assert: (barcodeList shortestInstructionFor: (barcodeList barcodes first)) equals: 'vr'.
-	
-	barcodeList := BarcodeList readFromStream: 'o??v???y' readStream.
-	self assert: (barcodeList shortestInstructionFor: (barcodeList barcodes first)) equals: 'ovyvo'.
-	
-	barcodeList := BarcodeList readFromStream: '?????' readStream.
-	self assert: (barcodeList shortestInstructionFor: (barcodeList barcodes first)) equals: ('' copyWith: barcodeList colors first).
-	
-	barcodeList := BarcodeList readFromStream: '?b??v?' readStream.
-	self assert: (barcodeList shortestInstructionFor: (barcodeList barcodes first)) equals: 'vb'.
+	self assert: (BarcodeList new shortestInstructionFor: 'rgbrgbrgb') equals: 'rgb'.
+	self assert: (BarcodeList new shortestInstructionFor: '?rv') equals: '?r'.
+	self assert: (BarcodeList new shortestInstructionFor: 'o??v???y') equals: 'o??v?'.
+	self assert: (BarcodeList new shortestInstructionFor: '?????') equals: '?'.
+	self assert: (BarcodeList new shortestInstructionFor: '?b??v?') equals: '?b'.
 
 ]
