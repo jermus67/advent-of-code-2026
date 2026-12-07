@@ -1,9 +1,9 @@
 Class {
 	#name : 'ListItemTest',
 	#superclass : 'TestCase',
-	#category : 'AdventOfCode2026-day1-tests',
+	#category : 'AdventOfCode2026-day1',
 	#package : 'AdventOfCode2026',
-	#tag : 'day1-tests'
+	#tag : 'day1'
 }
 
 { #category : 'tests' }

@@ -1,9 +1,9 @@
 Class {
 	#name : 'ForestTest',
 	#superclass : 'TestCase',
-	#category : 'AdventOfCode2026-day3-tests',
+	#category : 'AdventOfCode2026-day3',
 	#package : 'AdventOfCode2026',
-	#tag : 'day3-tests'
+	#tag : 'day3'
 }
 
 { #category : 'accessing' }

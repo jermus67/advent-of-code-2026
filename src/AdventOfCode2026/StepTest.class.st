@@ -1,9 +1,9 @@
 Class {
 	#name : 'StepTest',
 	#superclass : 'TestCase',
-	#category : 'AdventOfCode2026-day2-tests',
+	#category : 'AdventOfCode2026-day2',
 	#package : 'AdventOfCode2026',
-	#tag : 'day2-tests'
+	#tag : 'day2'
 }
 
 { #category : 'tests' }

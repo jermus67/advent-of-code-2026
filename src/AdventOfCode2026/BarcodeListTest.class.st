@@ -1,9 +1,9 @@
 Class {
 	#name : 'BarcodeListTest',
 	#superclass : 'TestCase',
-	#category : 'AdventOfCode2026-day4-tests',
+	#category : 'AdventOfCode2026-day4',
 	#package : 'AdventOfCode2026',
-	#tag : 'day4-tests'
+	#tag : 'day4'
 }
 
 { #category : 'accessing' }
