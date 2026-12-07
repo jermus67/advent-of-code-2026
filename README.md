@@ -16,3 +16,8 @@ Day 3, Part 2: ForestTest >> testCountRotatedSquares
 Day 4, Part 1: BarcodeListTest >> testInstructionCount
 
 Day 4, Part 2: BarcodeListTest >> testInstructionCountLong
+
+Day 5, Part 1: FancyMicrowaveTest >> testThreeButtonPress
+
+Day 5, Part 2: FancyMicrowaveTest >> testAnyButtonPress
+
